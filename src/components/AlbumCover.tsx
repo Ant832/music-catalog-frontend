@@ -7,14 +7,14 @@ interface AlbumCoverProps {
 }
 
 const PALETTES = [
-  ['#2a2238', '#7d4d6b', '#e5a93c'],
-  ['#162a33', '#2e6f73', '#8fd3c8'],
-  ['#2e1f1d', '#8c3f32', '#f0a868'],
-  ['#1d2438', '#3e548a', '#c9d7f8'],
-  ['#212b1f', '#4d6b3c', '#d7e39d'],
-  ['#2b1e2e', '#6f3e8c', '#e6a8d7'],
-  ['#2c2418', '#7a5c29', '#f2cf7e'],
-  ['#19282c', '#3c5e6e', '#9ec5d4'],
+  ['#4a3d61', '#9a6887', '#f3c66c'],
+  ['#2d4a57', '#4b8f94', '#b4e5dd'],
+  ['#523936', '#ad5d4e', '#f5bf8a'],
+  ['#35405f', '#5b72a8', '#d7e2fc'],
+  ['#3a4836', '#698a55', '#e0ebb2'],
+  ['#4c3852', '#8c5ba8', '#efc0e3'],
+  ['#4d402c', '#9c783f', '#f7dc9c'],
+  ['#31464d', '#587e8f', '#bcd9e5'],
 ];
 
 export function AlbumCover({ title, seed, size = 'md' }: AlbumCoverProps) {

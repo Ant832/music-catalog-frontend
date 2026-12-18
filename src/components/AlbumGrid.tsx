@@ -66,9 +66,6 @@ export function AlbumGrid({
 
       <div className="section-heading-row">
         <h2 className="section-label">Discography</h2>
-        {selectedAlbumId === null && albums.length > 0 && (
-          <span className="meta-muted">Select an album to view its tracklist</span>
-        )}
       </div>
 
       {albums.length === 0 ? (

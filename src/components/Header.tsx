@@ -56,7 +56,6 @@ export const Header = forwardRef<HTMLInputElement, HeaderProps>(function Header(
           onClick={onOpenSettings}
           title="Configure API URL and key"
         >
-          <span className="status-dot" aria-hidden="true" />
           <span className="status-btn__label">{pillLabel}</span>
           <SettingsIcon size={15} />
         </button>
