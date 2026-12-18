@@ -27,7 +27,9 @@ const SONGS_PAGE_SIZE = 25;
 export default function App() {
   const { config, isConfigured, hasCustomOverride, saveConfig, resetConfig } =
     useApiConfig();
-  const { status: healthStatus, recheck: recheckHealth } = useHealthCheck(config.apiUrl);
+  const { status: healthStatus, recheck: recheckHealth } = useHealthCheck(
+    isConfigured ? '' : config.apiUrl,
+  );
   const { route, navigate } = useHashRoute();
 
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
@@ -147,6 +149,16 @@ export default function App() {
     recheckHealth();
   };
 
+  const effectiveHealthStatus = !isConfigured
+    ? 'idle'
+    : artistsState.error
+      ? 'offline'
+      : artistsState.hasLoaded
+        ? 'online'
+        : artistsState.isLoading
+          ? 'checking'
+          : healthStatus;
+
   const showMobileDetail = isSearching || selectedArtistId !== null;
 
   return (
@@ -156,7 +168,7 @@ export default function App() {
         searchQuery={songQuery}
         onSearchChange={handleSongQueryChange}
         onGoHome={handleGoHome}
-        healthStatus={healthStatus}
+        healthStatus={effectiveHealthStatus}
         isConfigured={isConfigured}
         onOpenSettings={() => setIsSettingsOpen(true)}
       />

@@ -16,7 +16,10 @@ export function useArtists(config: ApiConfig, options: UseArtistsOptions = {}) {
   const [total, setTotal] = useState(0);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<ApiError | null>(null);
+  const [loadedFor, setLoadedFor] = useState<string | null>(null);
   const [reloadToken, setReloadToken] = useState(0);
+
+  const configKey = `${config.apiUrl}|${config.apiKey}`;
 
   const refetch = useCallback(() => {
     setReloadToken((n) => n + 1);
@@ -45,6 +48,7 @@ export function useArtists(config: ApiConfig, options: UseArtistsOptions = {}) {
         if (!controller.signal.aborted) {
           setArtists(data.items);
           setTotal(data.total);
+          setLoadedFor(configKey);
         }
       })
       .catch((err: unknown) => {
@@ -60,13 +64,14 @@ export function useArtists(config: ApiConfig, options: UseArtistsOptions = {}) {
       });
 
     return () => controller.abort();
-  }, [config.apiUrl, config.apiKey, query, limit, offset, enabled, reloadToken]);
+  }, [config.apiUrl, config.apiKey, configKey, query, limit, offset, enabled, reloadToken]);
 
   return {
     artists,
     total,
     isLoading,
     error,
+    hasLoaded: loadedFor === configKey,
     isUnauthorized: Boolean(error?.isUnauthorized),
     refetch,
   };

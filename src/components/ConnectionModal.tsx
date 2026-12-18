@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { checkHealth, normalizeBaseUrl } from '../lib/api';
+import { checkHealth, fetchArtists, normalizeBaseUrl } from '../lib/api';
 import type { ApiConfig } from '../types/catalog';
 import { CheckIcon, CloseIcon, EyeIcon, EyeOffIcon, KeyIcon } from './Icons';
 
@@ -66,13 +66,20 @@ export function ConnectionModal({
     setTestState('testing');
     setTestMessage('');
     try {
-      const res = await checkHealth(cleaned);
-      if (res.status === 'ok') {
+      const trimmedKey = apiKey.trim();
+      if (trimmedKey) {
+        await fetchArtists({ apiUrl: cleaned, apiKey: trimmedKey }, { limit: 1 });
         setTestState('ok');
-        setTestMessage('Connected to /health successfully.');
+        setTestMessage('Connected and API key verified.');
       } else {
-        setTestState('error');
-        setTestMessage(`Unexpected health status: ${res.status}`);
+        const res = await checkHealth(cleaned);
+        if (res.status === 'ok') {
+          setTestState('ok');
+          setTestMessage('Connected to /health successfully.');
+        } else {
+          setTestState('error');
+          setTestMessage(`Unexpected health status: ${res.status}`);
+        }
       }
     } catch (err) {
       setTestState('error');
@@ -152,7 +159,7 @@ export function ConnectionModal({
               onClick={handleTest}
               disabled={testState === 'testing'}
             >
-              {testState === 'testing' ? 'Testing…' : 'Test /health'}
+              {testState === 'testing' ? 'Testing…' : 'Test connection'}
             </button>
             {testMessage && (
               <span
