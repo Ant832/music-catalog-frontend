@@ -1,44 +1,18 @@
 # Music Catalog Frontend
 
-A lightweight web frontend for Music Catalog API, built with **Vite + React + TypeScript** and configured for deployment on **GitHub Pages**.
+A lightweight web frontend for Music Catalog API, built with Vite + React + TypeScript and configured for deployment on GitHub Pages.
 
 ## Features
 
 - Paginated sidebar with debounced name filtering.
 - View artist albums, select an artist to view their discography.
 - View album tracklists, select an album to see its songs in track order with formatted durations and total runtime.
-- Search songs by title, case-insensitive, debounced, paginated search showing song, artist, album, track number, and length. Press `/` from anywhere to focus search. Click a search result to jump straight to its album tracklist with that track highlighted.
+- Search songs by title, case-insensitive, debounced, paginated search showing song, artist, album, track number, and length. Press / from anywhere to focus search. Click a search result to jump straight to its album tracklist with that track highlighted.
 - API connection manager shows live /health status in the header and lets users configure or override the API base URL and X-API-Key at runtime.
 - Deep links & responsive layout uses hash routing (#/artists/1/albums/2, #/search?q=midnight) so refreshes and Back/Forward navigation work cleanly on static GitHub Pages hosting.
 
-## Local Development
 
-### Prerequisites
-
-- Node.js 20+ (and npm)
-- Running instance of music-catalog-API (default http://localhost:8000)
-
-### Setup
-
-```bash
-npm install
-cp .env.example .env.local
-```
-
-Edit .env.local to point at backend:
-
-```env
-VITE_API_URL=http://localhost:8000
-VITE_API_KEY=your-api-key
-```
-
-Start the dev server:
-
-```bash
-npm run dev
-```
-
-Or leave .env.local empty and enter the API URL and key directly via the Set API key button in the app header.
+.env.local may be empty, then enter the API URL and key directly via the Set API key button in the app header.
 
 ## Project Structure
 
